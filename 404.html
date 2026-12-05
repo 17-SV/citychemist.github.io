@@ -11,9 +11,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="icon" href="logoc.png" type="image/png">
+  <link rel="icon" href="images/brand/logoc.png" type="image/png">
+  <script>(function(){var t=localStorage.getItem('cc_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
 
   <style>
     *,
@@ -45,6 +46,16 @@
       --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04);
       --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
       --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #1f1f1f;
+      --card-bg: #121b24;
+      --text-dark: #f1f5f9;
+      --text-mid: #cbd5e1;
+      --text-light: #94a3b8;
+      --border: #1e293b;
     }
 
     body {
@@ -479,7 +490,7 @@
   <div class="error-wrapper">
     <!-- Logo -->
     <a href="/home" class="logo-link" aria-label="Back to City Chemist Home">
-      <img src="logoc.png" alt="City Chemist" class="logo-img">
+      <img src="images/brand/logoc.png" alt="City Chemist" class="logo-img">
     </a>
 
     <!-- 404 -->
@@ -521,6 +532,38 @@
   <script>
     document.getElementById('copyright-year').textContent =
       new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getFullYear();
+
+    (function () {
+      if (localStorage.getItem('cc_lang') !== 'hi') return;
+      document.documentElement.lang = 'hi';
+      document.title = '404 – पेज नहीं मिला';
+      const title = document.querySelector('.error-title');
+      if (title) title.textContent = 'पेज नहीं मिला';
+      const desc = document.querySelector('.error-desc');
+      if (desc) {
+        desc.innerHTML = '<i class="fa-solid fa-circle-info"></i> आप जिस पेज को खोज रहे हैं वह उपलब्ध नहीं है या हटा दिया गया है। आइए आपको वापस ले चलें।';
+      }
+      const homeBtn = document.querySelector('.actions .btn-primary');
+      if (homeBtn) homeBtn.innerHTML = '<i class="fa-solid fa-house"></i> होम पर वापस जाएँ';
+      const qlLabel = document.querySelector('.quick-links-label');
+      if (qlLabel) qlLabel.textContent = 'त्वरित लिंक';
+      const qlMap = {
+        '/about': '<i class="fa-solid fa-circle-info"></i> हमारे बारे में',
+        '/FAQs': '<i class="fa-solid fa-circle-question"></i> सवाल-जवाब',
+        '/updates': '<i class="fa-solid fa-newspaper"></i> अपडेट',
+        'https://wa.me/+919719156959': '<i class="fa-brands fa-whatsapp"></i> व्हाट्सऐप',
+        'tel:+919719156959': '<i class="fa-solid fa-phone"></i> कॉल'
+      };
+      document.querySelectorAll('.quick-links-list a').forEach(a => {
+        const href = a.getAttribute('href');
+        if (qlMap[href]) a.innerHTML = qlMap[href];
+      });
+      const footerP = document.querySelector('.error-footer p');
+      if (footerP) {
+        const yr = document.getElementById('copyright-year')?.textContent || '';
+        footerP.innerHTML = `© <span id="copyright-year">${yr}</span> <a href="/home">सिटी केमिस्ट</a> | देहरादून की विश्वसनीय फ़ार्मेसी`;
+      }
+    })();
   </script>
 </body>
 

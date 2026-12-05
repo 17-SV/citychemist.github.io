@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
 
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="fontawesome/solid.css">
   <link rel="stylesheet" href="fontawesome/duotone.css">
   <link rel="stylesheet" href="fontawesome/sharp-duotone-solid.css">
-  <title>Photos | City Chemist Dehradun</title>
+  <title>Photos – City Chemist Dehradun</title>
 
   <!-- SEO -->
   <meta name="author" content="City Chemist Dehradun">
@@ -27,23 +27,24 @@
   <link rel="canonical" href="https://city-chemist.in/photos">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Photos | City Chemist Dehradun" />
+  <meta property="og:title" content="Photos – City Chemist Dehradun" />
   <meta property="og:description"
     content="View photos of City Chemist Dehradun. Browse our pharmacy interior, exterior, ground floor, and first floor gallery images." />
-  <meta property="og:image" content="https://city-chemist.in/best.jpg" />
+  <meta property="og:image" content="https://city-chemist.in/images/store/best.jpg" />
   <meta property="og:url" content="https://city-chemist.in/photos" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="City Chemist Dehradun" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Photos | City Chemist Dehradun" />
+  <meta name="twitter:title" content="Photos – City Chemist Dehradun" />
   <meta name="twitter:description"
     content="View photos of City Chemist Dehradun. Browse our pharmacy interior, exterior, ground floor, and first floor gallery images." />
-  <meta name="twitter:image" content="https://city-chemist.in/best.jpg" />
+  <meta name="twitter:image" content="https://city-chemist.in/images/store/best.jpg" />
 
-  <link rel="icon" href="logoc.png" type="image/png">
+  <link rel="icon" href="images/brand/logoc.png" type="image/png">
   <link rel="stylesheet" href="styles.css" />
+  <script>(function(){var t=localStorage.getItem('cc_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 
 <body>
@@ -69,14 +70,14 @@
     <!-- Header -->
     <div class="header">
       <div class="header-left">
-        <button id="sidebar-toggle" class="sidebar-toggle">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu">
           <span class="line"></span>
           <span class="line"></span>
           <span class="line"></span>
         </button>
       </div>
       <div class="header-center">
-        <a href="/home"><img src="logo.png" alt="City Chemist Logo" class="header-logo" /></a>
+        <a href="/home"><img src="images/brand/logo.png" alt="City Chemist Logo" class="header-logo" /></a>
       </div>
       <div class="header-right">
         <!-- Theme toggle removed -->
@@ -103,110 +104,143 @@
         <h2 class="section-title">View of The Place</h2>
 
         <div class="filter-bar">
-          <button class="filter-button active" data-filter="all">All</button>
-          <button class="filter-button" data-filter="Exterior">Exterior</button>
-          <button class="filter-button" data-filter="Ground Floor">Ground Floor</button>
-          <button class="filter-button" data-filter="1st Floor">1st Floor</button>
+          <button type="button" class="filter-button active" data-filter="all">
+            <img src="images/gallery/i1.jpg" alt="" class="filter-thumb" loading="lazy" />
+            <span class="filter-label">All <span class="filter-count"></span></span>
+          </button>
+          <button type="button" class="filter-button" data-filter="Exterior">
+            <img src="images/store/best.jpg" alt="" class="filter-thumb" loading="lazy" />
+            <span class="filter-label">Exterior <span class="filter-count"></span></span>
+          </button>
+          <button type="button" class="filter-button" data-filter="Ground Floor">
+            <img src="images/gallery/i2.jpg" alt="" class="filter-thumb" loading="lazy" />
+            <span class="filter-label">Ground Floor <span class="filter-count"></span></span>
+          </button>
+          <button type="button" class="filter-button" data-filter="1st Floor">
+            <img src="images/gallery/i15.jpg" alt="" class="filter-thumb" loading="lazy" />
+            <span class="filter-label">1st Floor <span class="filter-count"></span></span>
+          </button>
         </div>
         <div class="gallery">
 
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i1.jpg');"></div>
+            <div class="gallery-image" data-bg="images/store/Pharmacybg.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i2.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i1.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i3.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i2.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i4.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i3.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i5.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i4.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i6.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i5.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i7.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i6.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i8.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i7.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i9.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i8.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i10.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i9.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i11.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i10.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i12.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i11.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i13.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i12.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Ground Floor">
-            <div class="gallery-image" style="background-image: url('i14.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i13.jpg"></div>
+          </div>
+          <div class="gallery-item" data-category="Ground Floor">
+            <div class="gallery-image" data-bg="images/gallery/i14.jpg"></div>
           </div>
           <div class="gallery-item" data-category="1st Floor">
-            <div class="gallery-image" style="background-image: url('i15.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i15.jpg"></div>
           </div>
           <div class="gallery-item" data-category="1st Floor">
-            <div class="gallery-image" style="background-image: url('i16.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i16.jpg"></div>
           </div>
           <div class="gallery-item" data-category="1st Floor">
-            <div class="gallery-image" style="background-image: url('i17.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i17.jpg"></div>
           </div>
           <div class="gallery-item" data-category="1st Floor">
-            <div class="gallery-image" style="background-image: url('i18.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/i18.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Exterior">
-            <div class="gallery-image" style="background-image: url('best.jpg');"></div>
+            <div class="gallery-image" data-bg="images/store/best.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Exterior">
-            <div class="gallery-image" style="background-image: url('o1.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/o1.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Exterior">
-            <div class="gallery-image" style="background-image: url('o2.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/o2.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Exterior">
-            <div class="gallery-image" style="background-image: url('o3.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/o3.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Exterior">
-            <div class="gallery-image" style="background-image: url('o4.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/o4.jpg"></div>
           </div>
           <div class="gallery-item" data-category="Exterior">
-            <div class="gallery-image" style="background-image: url('o5.jpg');"></div>
+            <div class="gallery-image" data-bg="images/gallery/o5.jpg"></div>
           </div>
 
           <div>
             <div class="footer-spacer"></div>
           </div>
 
-          <div class="fullscreen-carousel">
-            <div class="carousel-exit"><i class="fa-regular fa-angle-left"></i></div>
-            <div class="carousel-filters">
-
-              <button class="carousel-filter active" data-filter="all">All</button>
-              <button class="carousel-filter" data-filter="Exterior">Exterior</button>
-              <button class="carousel-filter" data-filter="Ground Floor">Ground Floor</button>
-              <button class="carousel-filter" data-filter="1st Floor">1st Floor</button>
+          <div class="fullscreen-carousel" role="dialog" aria-modal="true" aria-label="Photo viewer">
+            <div class="carousel-topbar">
+              <div class="carousel-topbar-left">
+                <button type="button" class="carousel-exit" aria-label="Close photo viewer">
+                  <i class="fa-regular fa-angle-left"></i>
+                </button>
+                <span class="carousel-tag">All</span>
+              </div>
+              <div class="carousel-topbar-right">
+                <span class="carousel-index">1 / 1</span>
+                <button type="button" class="carousel-share" aria-label="Share photo">
+                  <i class="fa-regular fa-share-from-square"></i>
+                </button>
+              </div>
             </div>
-            <button class="carousel-arrow carousel-prev">&#10094;</button>
-            <button class="carousel-arrow carousel-next">&#10095;</button>
 
-
-            <div class="carousel-container">
-              <!-- Slides will be injected here by JS -->
+            <div class="carousel-filters" role="tablist">
+              <button type="button" class="carousel-filter active" data-filter="all">All <span class="filter-count"></span></button>
+              <button type="button" class="carousel-filter" data-filter="Exterior">Exterior <span class="filter-count"></span></button>
+              <button type="button" class="carousel-filter" data-filter="Ground Floor">Ground Floor <span class="filter-count"></span></button>
+              <button type="button" class="carousel-filter" data-filter="1st Floor">1st Floor <span class="filter-count"></span></button>
             </div>
 
-            <div class="carousel-ui">
-              <span class="carousel-tag">Tag</span>
-              <span class="carousel-index">1 / 1</span>
+            <div class="carousel-stage">
+              <div class="carousel-container">
+                <!-- Slides will be injected here by JS -->
+              </div>
+            </div>
+
+            <div class="carousel-bottombar">
+              <div class="carousel-pill-nav">
+                <button type="button" class="carousel-pill-btn carousel-prev" aria-label="Previous photo">
+                  <i class="fa-regular fa-angle-left"></i>
+                </button>
+                <button type="button" class="carousel-pill-btn carousel-next" aria-label="Next photo">
+                  <i class="fa-regular fa-angle-right"></i>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -214,7 +248,7 @@
 
         <footer class="footer">
 
-          <img src="logoc.png" alt="City Chemist Logo" class="logocc">
+          <img src="images/brand/logoc.png" alt="City Chemist Logo" class="logocc">
           <div class="footer-nav">
             <ul class="footer-menu">
               <li><a href="/home" class="footer-links">Home</a></li>
@@ -223,13 +257,24 @@
               <li><a href="/FAQs" class="footer-links">FAQs</a></li>
             </ul>
           </div>
-          <p class="footer-textc">© <span id="copyright-year"></span> City Chemist | Dehradun's Trusted Pharmacy</p>
+          <div class="footer-social" aria-label="Contact links">
+            <a href="tel:+919719156959" class="footer-social-link footer-social-link--call" aria-label="Call City Chemist"><i class="fa-solid fa-phone"></i></a>
+            <a href="https://wa.me/+919719156959" target="_blank" rel="noopener noreferrer" class="footer-social-link footer-social-link--whatsapp" aria-label="WhatsApp City Chemist"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="mailto:citychemist31@gmail.com" class="footer-social-link footer-social-link--email" aria-label="Email City Chemist"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://maps.app.goo.gl/U8eF2ad7RJfA4qww9" target="_blank" rel="noopener noreferrer" class="footer-social-link footer-social-link--location" aria-label="City Chemist Location"><i class="fa-solid fa-location-dot"></i></a>
+          </div>
+          <p class="footer-textc">City Chemist © 2014-<span id="copyright-year"></span></p>
           <script>document.getElementById('copyright-year').textContent = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getFullYear();</script>
         </footer>
       </div>
       <div class="footer-spacer"></div>
     </div>
-    <script src="script.js"></script>
+  </div>
+    <script src="js/store-config.js"></script>
+    <script src="js/updates-data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/update-popup.js"></script>
 </body>
 
 </html>

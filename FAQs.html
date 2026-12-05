@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" />
   <!-- Free icons (solid, brands, etc.) from official CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -22,7 +22,7 @@
 
 
 
-  <title>FAQs | City Chemist Dehradun</title>
+  <title>FAQs – City Chemist Dehradun</title>
 
   <!-- SEO -->
   <meta name="author" content="City Chemist Dehradun">
@@ -32,23 +32,80 @@
   <link rel="canonical" href="https://city-chemist.in/FAQs">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="FAQs | City Chemist Dehradun" />
+  <meta property="og:title" content="FAQs – City Chemist Dehradun" />
   <meta property="og:description"
     content="Find answers to frequently asked questions about City Chemist Dehradun. Operating hours, delivery, discounts, GST billing, and more." />
-  <meta property="og:image" content="https://city-chemist.in/best.jpg" />
+  <meta property="og:image" content="https://city-chemist.in/images/store/best.jpg" />
   <meta property="og:url" content="https://city-chemist.in/FAQs" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="City Chemist Dehradun" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="FAQs | City Chemist Dehradun" />
+  <meta name="twitter:title" content="FAQs – City Chemist Dehradun" />
   <meta name="twitter:description"
     content="Find answers to frequently asked questions about City Chemist Dehradun. Operating hours, delivery, discounts, GST billing, and more." />
-  <meta name="twitter:image" content="https://city-chemist.in/best.jpg" />
+  <meta name="twitter:image" content="https://city-chemist.in/images/store/best.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are your operating hours?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We are open Monday to Saturday from 9 am to 10 pm, and Sundays from 9 am to 2 pm."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer home delivery?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, we currently do not offer home delivery. Contact us for more details."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do You Have Multiple Stores?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We currently operate only one store. Any other outlet claiming to represent our brand is not affiliated with us."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer discounts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, we generally offer 10% off on almost all products (with a few exceptions)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide GST bills?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, we provide GST bills for all eligible purchases."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is shop open on Sunday?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, from 9 am to 2 pm."
+        }
+      }
+    ]
+  }
+  </script>
 
-  <link rel="icon" href="logoc.png" type="image/png">
+  <link rel="icon" href="images/brand/logoc.png" type="image/png">
   <link rel="stylesheet" href="styles.css" />
+  <script>(function(){var t=localStorage.getItem('cc_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 
 <body>
@@ -77,14 +134,14 @@
     <!-- Header -->
     <div class="header">
       <div class="header-left">
-        <button id="sidebar-toggle" class="sidebar-toggle">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation menu">
           <span class="line"></span>
           <span class="line"></span>
           <span class="line"></span>
         </button>
       </div>
       <div class="header-center">
-        <a href="/home"><img src="logo.png" alt="City Chemist Logo" class="header-logo" /></a>
+        <a href="/home"><img src="images/brand/logo.png" alt="City Chemist Logo" class="header-logo" /></a>
       </div>
       <div class="header-right"></div>
     </div>
@@ -137,7 +194,7 @@
     </section>
     <footer class="footer">
 
-      <img src="logoc.png" alt="City Chemist Logo" class="logocc">
+      <img src="images/brand/logoc.png" alt="City Chemist Logo" class="logocc">
       <div class="footer-nav">
         <ul class="footer-menu">
           <li><a href="/home" class="footer-links">Home</a></li>
@@ -146,13 +203,22 @@
           <li><a href="/updates" class="footer-links">Updates</a></li>
         </ul>
       </div>
-      <p class="footer-textc">© <span id="copyright-year"></span> City Chemist | Dehradun's Trusted Pharmacy</p>
+      <div class="footer-social" aria-label="Contact links">
+        <a href="tel:+919719156959" class="footer-social-link footer-social-link--call" aria-label="Call City Chemist"><i class="fa-solid fa-phone"></i></a>
+        <a href="https://wa.me/+919719156959" target="_blank" rel="noopener noreferrer" class="footer-social-link footer-social-link--whatsapp" aria-label="WhatsApp City Chemist"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:citychemist31@gmail.com" class="footer-social-link footer-social-link--email" aria-label="Email City Chemist"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://maps.app.goo.gl/U8eF2ad7RJfA4qww9" target="_blank" rel="noopener noreferrer" class="footer-social-link footer-social-link--location" aria-label="City Chemist Location"><i class="fa-solid fa-location-dot"></i></a>
+      </div>
+      <p class="footer-textc">City Chemist © 2014-<span id="copyright-year"></span></p>
       <script>document.getElementById('copyright-year').textContent = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })).getFullYear();</script>
     </footer>
-  </div>
   <div class="footer-spacer"></div>
   </div>
-  <script src="script.js"></script>
+  <script src="js/store-config.js"></script>
+  <script src="js/updates-data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/update-popup.js"></script>
 </body>
 
 </html>
