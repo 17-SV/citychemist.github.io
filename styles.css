@@ -1352,6 +1352,21 @@
   line-height: 1.5;
 }
 
+.contact-phones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.cc-phone-num {
+  white-space: nowrap;
+}
+
+.cc-phone-sep {
+  opacity: 0.5;
+}
+
 /* Footer Styles */
 .footer {
   display: flex;
@@ -6531,7 +6546,8 @@ dialog.cc-review-modal[open]:where(:not([data-closing]))::backdrop {
 /* =========================================================
    Centered & Distinguished Section CTA Buttons
    ========================================================= */
-.Updates-section .section-button {
+.Updates-section .section-button,
+.faqs-section .section-button {
   justify-content: center;
   margin-top: 10px;
 }
