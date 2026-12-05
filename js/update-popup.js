@@ -16,8 +16,8 @@
 (function () {
   'use strict';
 
-  const DELAY_MS = 1000;
-  const MIN_NAV_DELAY_MS = 400;
+  const DELAY_MS = 2000;
+  const MIN_NAV_DELAY_MS = 600;
   const ASSET_BASE = window.CC_ASSET_BASE || '';
 
   const UI = {
