@@ -50,12 +50,13 @@
 
     [data-theme="dark"] {
       color-scheme: dark;
+      --accent: rgba(44, 157, 124, 0.16);
       --bg: #1f1f1f;
-      --card-bg: #121b24;
+      --card-bg: #272727;
       --text-dark: #f1f5f9;
       --text-mid: #cbd5e1;
       --text-light: #94a3b8;
-      --border: #1e293b;
+      --border: #383838;
     }
 
     body {
@@ -311,36 +312,49 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
-      box-shadow: 0 4px 14px rgba(44, 157, 124, 0.25);
+      box-shadow: none;
     }
 
     .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(44, 157, 124, 0.35);
+      box-shadow: none;
     }
 
     .btn-primary:active {
       transform: translateY(0);
-      box-shadow: 0 2px 8px rgba(44, 157, 124, 0.2);
+      box-shadow: none;
     }
 
     .btn-secondary {
       background: var(--card-bg);
       color: var(--text-dark);
       border: 1.5px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      box-shadow: none;
     }
 
     .btn-secondary:hover {
       border-color: var(--primary);
       color: var(--primary);
+      background: var(--accent);
       transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+      box-shadow: none;
     }
 
     .btn-secondary:active {
       transform: translateY(0);
-      box-shadow: var(--shadow-sm);
+      box-shadow: none;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background: var(--primary);
+      border: 1px solid rgba(59, 191, 150, 0.35);
+    }
+
+    [data-theme="dark"] .btn-primary:hover {
+      background: var(--primary-light);
+      color: #0b1914;
+      border-color: var(--primary-light);
     }
 
     /* ── Quick links ── */
@@ -526,7 +540,7 @@
 
   <!-- Footer -->
   <div class="error-footer">
-    <p>© <span id="copyright-year"></span> <a href="/">City Chemist</a> | Dehradun's Trusted Pharmacy</p>
+    <p>City Chemist © 2014-<span id="copyright-year"></span></p>
   </div>
 
   <script>
@@ -561,7 +575,7 @@
       const footerP = document.querySelector('.error-footer p');
       if (footerP) {
         const yr = document.getElementById('copyright-year')?.textContent || '';
-        footerP.innerHTML = `© <span id="copyright-year">${yr}</span> <a href="/">सिटी केमिस्ट</a> | देहरादून की विश्वसनीय फ़ार्मेसी`;
+        footerP.innerHTML = `सिटी केमिस्ट © 2014-<span id="copyright-year">${yr}</span>`;
       }
     })();
   </script>
