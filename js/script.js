@@ -2046,7 +2046,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const reviewItems = Array.from(document.querySelectorAll('.review-item'));
 
   if (reviewsSection && reviewsGrid && reviewItems.length) {
-    const REVIEW_WORD_LIMIT = 80;
+    const REVIEW_WORD_LIMIT = 52;
     let activeReviewModal = null;
 
     function getReviewUiStrings() {
