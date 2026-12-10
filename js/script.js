@@ -82,18 +82,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function applyTheme(theme, animate = false) {
       const root = document.documentElement;
-      if (animate) {
+      if (animate && root.getAttribute('data-theme') === theme) return;
+
+      const commitTheme = () => {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem('cc_theme', theme);
+        const lightBtn = sidebar.querySelector('.theme-btn[data-theme-value="light"]');
+        const darkBtn = sidebar.querySelector('.theme-btn[data-theme-value="dark"]');
+        if (lightBtn) lightBtn.classList.toggle('active', theme === 'light');
+        if (darkBtn) darkBtn.classList.toggle('active', theme === 'dark');
+        document.dispatchEvent(new CustomEvent('cc:themechange', { detail: { theme } }));
+      };
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (animate && !prefersReducedMotion) {
+        if (typeof document.startViewTransition === 'function') {
+          document.startViewTransition(commitTheme);
+          return;
+        }
         root.classList.add('cc-theme-transition');
         clearTimeout(applyTheme._t);
-        applyTheme._t = setTimeout(() => root.classList.remove('cc-theme-transition'), 360);
+        applyTheme._t = setTimeout(() => root.classList.remove('cc-theme-transition'), 340);
       }
-      root.setAttribute('data-theme', theme);
-      localStorage.setItem('cc_theme', theme);
-      const lightBtn = sidebar.querySelector('.theme-btn[data-theme-value="light"]');
-      const darkBtn = sidebar.querySelector('.theme-btn[data-theme-value="dark"]');
-      if (lightBtn) lightBtn.classList.toggle('active', theme === 'light');
-      if (darkBtn) darkBtn.classList.toggle('active', theme === 'dark');
-      document.dispatchEvent(new CustomEvent('cc:themechange', { detail: { theme } }));
+
+      commitTheme();
     }
 
     const GLOBE_SVG = `<svg class="lang-globe-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/></svg>`;
@@ -175,6 +187,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (currentWrap && window.CC_I18N) {
         currentWrap.innerHTML = `<strong>${window.CC_I18N.t('langName')}</strong> <span class="lang-region">${window.CC_I18N.t('langRegion')}</span>`;
       }
+      const lightLabel = sidebar.querySelector('.theme-btn[data-theme-value="light"] .theme-label');
+      const darkLabel = sidebar.querySelector('.theme-btn[data-theme-value="dark"] .theme-label');
+      if (lightLabel && window.CC_I18N) lightLabel.textContent = window.CC_I18N.t('light');
+      if (darkLabel && window.CC_I18N) darkLabel.textContent = window.CC_I18N.t('dark');
       sidebar.querySelectorAll('.lang-option').forEach(opt => {
         opt.classList.toggle('active', opt.dataset.lang === lang);
       });
@@ -2046,6 +2062,23 @@ document.addEventListener("DOMContentLoaded", function () {
   const reviewItems = Array.from(document.querySelectorAll('.review-item'));
 
   if (reviewsSection && reviewsGrid && reviewItems.length) {
+    // Pin Amit Negi first, then sort remaining reviews longest-first by full text length
+    reviewItems.sort((a, b) => {
+      const aName = (a.querySelector('.review-name')?.textContent || '').trim().toLowerCase();
+      const bName = (b.querySelector('.review-name')?.textContent || '').trim().toLowerCase();
+      const aIsPinned = aName === 'amit negi';
+      const bIsPinned = bName === 'amit negi';
+      if (aIsPinned !== bIsPinned) return aIsPinned ? -1 : 1;
+      const aLen = (a.querySelector('.review-text')?.textContent || '').replace(/\s+/g, ' ').trim().length;
+      const bLen = (b.querySelector('.review-text')?.textContent || '').replace(/\s+/g, ' ').trim().length;
+      return bLen - aLen;
+    });
+    reviewItems.forEach(item => reviewsGrid.appendChild(item));
+    // Reset horizontal scroll to the first (pinned Amit Negi) card without smooth animation
+    reviewsGrid.style.scrollBehavior = 'auto';
+    reviewsGrid.scrollLeft = 0;
+    reviewsGrid.style.scrollBehavior = '';
+
     const REVIEW_WORD_LIMIT = 52;
     let activeReviewModal = null;
 
@@ -2261,7 +2294,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getReviewDuration(item) {
       const text = item.querySelector('.review-text')?.textContent.trim() || '';
-      return Math.min(10000, Math.max(5000, 4200 + text.length * 25));
+      return Math.min(13000, Math.max(4000, 3200 + text.length * 28));
     }
 
     function clearReviewTimer() {

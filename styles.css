@@ -475,11 +475,10 @@
   position: relative;
   overflow: hidden;
   white-space: nowrap;
-  border: none;
   transition: all 0.25s ease;
   user-select: none;
   color: #101618;
-  border: 1px solid #05563d;
+  border: 2px solid #05563d;
   background: linear-gradient(145deg, #f3f5f6, #e4e9ec);
 }
 
@@ -541,7 +540,7 @@
 
 .btn-secondary1 {
   color: #101618;
-  border: 2px solid #e2e6ee;
+  border: 2px solid #1a8b7d;
   background: linear-gradient(145deg, #f3f5f6, #e4e9ec);
   color: #111;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -1671,7 +1670,7 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  padding: 8px 4px 16px;
+  padding: 8px 0 16px;
   gap: 16px;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -1684,7 +1683,7 @@
 .review-item {
   position: relative;
   overflow: hidden;
-  flex: 0 0 calc(100% - 16px);
+  flex: 0 0 100%;
   scroll-snap-align: center;
   scroll-snap-stop: always;
   background-color: #ffffff;
@@ -3831,21 +3830,34 @@ body {
 /* =========================================================
    Smooth Theme & Language Switching Transitions
    ========================================================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Fallback transitions for browsers without View Transitions API */
 html.cc-theme-transition,
 html.cc-theme-transition *,
 html.cc-theme-transition *::before,
 html.cc-theme-transition *::after {
-  transition: background-color 0.32s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
+  transition: background-color 0.3s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
 }
 
-.main-container,
-.container1 {
+body {
   transition: opacity 0.18s ease;
 }
 
-html.cc-lang-switching .main-container,
-html.cc-lang-switching .container1 {
-  opacity: 0.25;
+html.cc-lang-switching body {
+  opacity: 0.35;
 }
 
 /* =========================================================
@@ -4025,6 +4037,7 @@ html.cc-lang-switching .container1 {
   border: none;
   background: transparent;
   color: #475569;
+  font-family: 'Montserrat', 'Noto Sans Devanagari', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -4032,6 +4045,15 @@ html.cc-lang-switching .container1 {
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
+}
+
+html[lang="hi"] .theme-btn {
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.sidebar-item .gradient-icon {
+  margin-left: 6px;
 }
 
 .theme-btn.active {
@@ -4042,6 +4064,13 @@ html.cc-lang-switching .container1 {
 /* =========================================================
    Hindi Typography & Overflow Guards (html[lang="hi"])
    ========================================================= */
+html[lang="hi"],
+html[lang="hi"] *,
+html[lang="hi"] *::before,
+html[lang="hi"] *::after {
+  letter-spacing: normal !important;
+}
+
 html[lang="hi"] body {
   line-height: 1.55;
 }
@@ -4219,7 +4248,7 @@ html[data-theme="dark"] body,
 /* Hero & General Buttons */
 [data-theme="dark"] .btn-secondary1 {
   color: #f8fafc;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border: 1.5px solid #1a8b7d;
   background: rgba(15, 23, 32, 0.88);
   box-shadow: none;
 }
@@ -4377,6 +4406,12 @@ html[data-theme="dark"] body,
 [data-theme="dark"] .title2,
 [data-theme="dark"] .rating-number {
   color: #f1f5f9;
+}
+
+[data-theme="dark"] .section-title::after,
+[data-theme="dark"] .section-title1::after,
+[data-theme="dark"] .services-title::after {
+  background: #1a8b7d;
 }
 
 [data-theme="dark"] .aboutus-tagline {
@@ -4552,18 +4587,27 @@ html[data-theme="dark"] body,
 }
 
 [data-theme="dark"] .card {
-  background: #282828;
-  border: 2px solid #238268;
-  color: #f1f5f9;
-  box-shadow: none;
+  background: linear-gradient(135deg, rgba(20, 83, 68, 0.34), rgba(15, 60, 52, 0.54));
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  color: #f8fafc;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: rgba(45, 212, 191, 0.45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 [data-theme="dark"] .card i {
-  color: #28a381;
+  color: #4ad2b0;
+}
+
+[data-theme="dark"] .card h4 {
+  color: #f8fafc;
 }
 
 [data-theme="dark"] .card p {
-  color: #d1d5db;
+  color: #cbd5e1;
 }
 
 [data-theme="dark"] .panel,
@@ -4572,6 +4616,10 @@ html[data-theme="dark"] body,
   background-color: transparent;
   border: none;
   color: #e2e8f0;
+}
+
+[data-theme="dark"] .panel h3 {
+  color: #4ad2b0;
 }
 
 [data-theme="dark"] .bullet {
@@ -4629,6 +4677,10 @@ html[data-theme="dark"] body,
 [data-theme="dark"] .footer {
   background-color: #1f1f1f;
   border-top: 1px solid #3d3d3d;
+}
+
+[data-theme="dark"] .footer:has(.dividerf) {
+  border-top: none;
 }
 
 [data-theme="dark"] .footer-links {
@@ -5520,6 +5572,10 @@ html[data-theme="dark"] body,
 
 [data-theme="dark"] .update-card-tag {
   background: #23413a;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .update-card-tag:not(.update-card-tag--pinned):not(.update-card-tag--featured) i {
   color: #6ee7b7;
 }
 

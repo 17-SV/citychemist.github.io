@@ -53,8 +53,8 @@
     hi: {
       langName: 'हिन्दी',
       langRegion: 'भारत',
-      light: 'LIGHT',
-      dark: 'DARK',
+      light: 'लाइट',
+      dark: 'डार्क',
       openNow: 'अभी खुला है',
       closedNow: 'अभी बंद है',
       opensSoon: 'जल्द खुलेगा',
@@ -297,17 +297,42 @@
     return localStorage.getItem(STORAGE_KEY) === 'hi' ? 'hi' : 'en';
   }
 
-  function setLang(lang) {
+  async function setLang(lang) {
     const next = lang === 'hi' ? 'hi' : 'en';
     if (next === getLang()) return;
     localStorage.setItem(STORAGE_KEY, next);
 
     const root = document.documentElement;
-    root.classList.add('cc-lang-switching');
-    setTimeout(() => {
+    const commitLang = () => {
       root.lang = next === 'hi' ? 'hi' : 'en-IN';
       applyTranslations(next);
       document.dispatchEvent(new CustomEvent('cc:langchange', { detail: { lang: next } }));
+    };
+
+    if (next === 'hi' && document.fonts && typeof document.fonts.load === 'function') {
+      await Promise.race([
+        Promise.all([
+          document.fonts.load('400 16px "Noto Sans Devanagari"'),
+          document.fonts.load('600 16px "Noto Sans Devanagari"')
+        ]).catch(() => {}),
+        new Promise(resolve => setTimeout(resolve, 120))
+      ]);
+    }
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      commitLang();
+      return;
+    }
+
+    if (typeof document.startViewTransition === 'function') {
+      document.startViewTransition(commitLang);
+      return;
+    }
+
+    root.classList.add('cc-lang-switching');
+    setTimeout(() => {
+      commitLang();
       requestAnimationFrame(() => {
         root.classList.remove('cc-lang-switching');
       });
