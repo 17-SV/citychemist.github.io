@@ -478,7 +478,7 @@
   transition: all 0.25s ease;
   user-select: none;
   color: #101618;
-  border: 2px solid #05563d;
+  border: 1.3px solid #05563d;
   background: linear-gradient(145deg, #f3f5f6, #e4e9ec);
 }
 
@@ -1355,7 +1355,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  font-size: clamp(12.8px, 3.3vw, 14px);
+  gap: 4px clamp(6px, 2vw, 10px);
 }
 
 .cc-phone-num {
@@ -2153,42 +2154,45 @@
 .button-container {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   padding: 10px;
+  margin-top: 18px;
+  margin-bottom: 8px;
   flex-wrap: nowrap;
   /* keeps them in one line */
 }
 
 .contact-button {
-  background-color: white;
+  background-color: #ffffff;
   font-family: 'Inter', sans-serif;
-  border: none;
-  padding: 20px;
+  padding: 10px 8px;
   font-size: 15px;
   font-weight: 500;
   color: black;
   cursor: pointer;
-  border-radius: 16px;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   flex: 1;
   /* makes all buttons equal width */
   min-width: 0;
   /* prevents overflow */
-  max-width: 150px;
+  max-width: 102px;
   /* controls size on larger screens */
   aspect-ratio: 1/1;
   /* keeps them square */
   text-align: center;
-  border: 1px solid #e5e7eb;
+  border: 1.5px solid #d4dfe2;
+  box-shadow: none;
 }
 
 .contact-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  background-color: #f4fbf8;
+  box-shadow: none;
   border-color: #1a8b7d;
   color: #1a8b7d;
 }
@@ -4262,6 +4266,7 @@ html[data-theme="dark"] body,
 
 [data-theme="dark"] .btn-secondary {
   color: #f1f5f9;
+  border-width: 1.3px;
   border-color: #2c9d7c;
   background: #282828;
 }
@@ -4511,15 +4516,17 @@ html[data-theme="dark"] body,
 }
 
 [data-theme="dark"] .contact-button {
-  background-color: #282828;
+  background-color: #262a29;
   color: #f1f5f9;
-  border: 1px solid #3d3d3d;
+  border: 1.5px solid #353f3c;
   box-shadow: none;
 }
 
 [data-theme="dark"] .contact-button:hover {
+  background-color: #20322e;
   border-color: #2dd4bf;
   color: #5eead4;
+  box-shadow: none;
 }
 
 [data-theme="dark"] .review-item {
@@ -6645,27 +6652,29 @@ dialog.cc-review-modal[open]:where(:not([data-closing]))::backdrop {
 }
 
 [data-theme="dark"] .btn-secondary.cc-btn-contact {
-  background: #1f2e2b;
+  background: #282828;
+  border-width: 1.3px;
   border-color: #2c9d7c;
-  color: #5eead4;
+  color: #f1f5f9;
   box-shadow: none;
 }
 
 [data-theme="dark"] .btn-secondary.cc-btn-contact:hover {
-  background: #147a68;
+  background: #1e423a;
   border-color: #2dd4bf;
   color: #ffffff;
+  box-shadow: none;
 }
 
 [data-theme="dark"] .btn-secondary.cc-btn-updates {
-  background: linear-gradient(135deg, #147a68, #0f5c50);
+  background: #147a68;
   border-color: #2c9d7c;
   color: #ffffff;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 [data-theme="dark"] .btn-secondary.cc-btn-updates:hover {
-  background: linear-gradient(135deg, #1a8f7a, #147a68);
+  background: #1a8f7a;
   border-color: #2dd4bf;
   color: #ffffff;
 }

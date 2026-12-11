@@ -2294,7 +2294,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getReviewDuration(item) {
       const text = item.querySelector('.review-text')?.textContent.trim() || '';
-      return Math.min(13000, Math.max(4000, 3200 + text.length * 28));
+      return Math.min(16000, Math.max(4000, 3200 + text.length * 28));
     }
 
     function clearReviewTimer() {
