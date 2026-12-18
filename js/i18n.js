@@ -11,8 +11,8 @@
     en: {
       langName: 'English',
       langRegion: 'India',
-      light: 'LIGHT',
-      dark: 'DARK',
+      light: 'Light',
+      dark: 'Dark',
       openNow: 'Open now',
       closedNow: 'Closed now',
       opensSoon: 'Opens soon',

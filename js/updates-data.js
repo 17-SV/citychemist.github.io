@@ -6,6 +6,12 @@
  * 2. Set `publishedAt` to "YYYY-MM-DD" (updates.html automatically sorts newest-first by this date).
  * 3. Change `slug` to a short URL-friendly name (e.g. "summer-timings-2026").
  * 4. Set `category` to one of: "pinned", "featured", "timings", "general".
+ *    OPTIONAL CATEGORY SCHEDULE (for "pinned" or "featured"):
+ *      categoryStart: "2026-12-05",      // Start date/time in IST (optional; defaults to immediately)
+ *      categoryEnd: "2026-12-31",        // End date/time in IST (optional; after this, reverts to normal)
+ *      fallbackCategory: "general",      // Optional: "general" (default) or "timings" after categoryEnd
+ *    Outside that IST window, the update automatically appears as a normal update without
+ *    pinned/featured sorting priority or highlight styling.
  * 5. Fill in `title`, `summary`, `date`, `readTime`, `image`, optional `highlights`, and `body`.
  *    Tip: Inside `body`, plain strings render as <p>, and HTML blocks (<h2>, <figure>, <div>, <table>)
  *    render directly. Use {ASSET} before image paths inside <img> (e.g. src="{ASSET}images/...").
@@ -18,11 +24,75 @@
  *        end: "2026-12-31T23:59:59+05:30"    // End in IST (e.g. 31 Dec 11:59 PM IST)
  *      }
  */
+window.CC_UPDATES_UTIL = (function () {
+  function parseIstTimestamp(value, isEnd) {
+    if (value === undefined || value === null || value === '') {
+      return isEnd ? Infinity : -Infinity;
+    }
+    let raw = String(value).trim();
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+      raw = isEnd ? `${raw}T23:59:59.999+05:30` : `${raw}T00:00:00.000+05:30`;
+    } else {
+      raw = raw.replace(' ', 'T');
+      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) {
+        raw = `${raw}:${isEnd ? '59.999' : '00.000'}+05:30`;
+      } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(raw)) {
+        raw = `${raw}${isEnd ? '.999' : '.000'}+05:30`;
+      } else if (isEnd && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/i.test(raw)) {
+        const tzMatch = raw.match(/(Z|[+-]\d{2}:\d{2})$/i);
+        if (tzMatch) {
+          raw = raw.slice(0, -tzMatch[1].length) + '.999' + tzMatch[1];
+        }
+      }
+    }
+
+    const ms = Date.parse(raw);
+    return Number.isNaN(ms) ? NaN : ms;
+  }
+
+  function getEffectiveCategory(item, nowMs) {
+    if (!item) return 'general';
+    const base = item.category || 'general';
+    if (base !== 'pinned' && base !== 'featured') return base;
+
+    const startVal = item.categoryStart ?? item.pinnedFrom ?? item.featuredFrom;
+    const endVal = item.categoryEnd ?? item.pinnedUntil ?? item.featuredUntil;
+    if ((startVal === undefined || startVal === null || startVal === '') &&
+        (endVal === undefined || endVal === null || endVal === '')) {
+      return base;
+    }
+
+    const startMs = parseIstTimestamp(startVal, false);
+    const endMs = parseIstTimestamp(endVal, true);
+    const now = typeof nowMs === 'number' ? nowMs : Date.now();
+    if (Number.isNaN(startMs) || Number.isNaN(endMs) || now < startMs || now > endMs) {
+      return item.fallbackCategory || 'general';
+    }
+    return base;
+  }
+
+  function getCategoryPriority(category) {
+    if (category === 'pinned') return 2;
+    if (category === 'featured') return 1;
+    return 0;
+  }
+
+  return {
+    parseIstTimestamp,
+    getEffectiveCategory,
+    getCategoryPriority
+  };
+})();
+
 window.CC_UPDATES = [
   {
     slug: "website-redesign-2026",
     publishedAt: "2026-12-05",
     category: "featured",
+    categoryStart: "2026-12-05T00:00:00+05:30",
+    categoryEnd: "2026-12-31T23:59:59+05:30",
+    fallbackCategory: "general",
     popup: {
       id: "website-redesign-2026-dec",
       type: "once",

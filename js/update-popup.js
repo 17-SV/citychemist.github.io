@@ -71,37 +71,25 @@
   }
 
   function getUpdateHref(slug) {
-    return `${ASSET_BASE}update/${slug}.html`;
+    return `${ASSET_BASE}update/${slug}`;
   }
 
-  /**
-   * Parse an ISO/date string into epoch ms, defaulting timezone-less values to IST (+05:30).
-   */
   function parseIstTimestamp(value, isEnd) {
+    if (window.CC_UPDATES_UTIL && typeof window.CC_UPDATES_UTIL.parseIstTimestamp === 'function') {
+      return window.CC_UPDATES_UTIL.parseIstTimestamp(value, isEnd);
+    }
     if (value === undefined || value === null || value === '') {
       return isEnd ? Infinity : -Infinity;
     }
-    let raw = String(value).trim();
-
-    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-      raw = isEnd ? `${raw}T23:59:59.999+05:30` : `${raw}T00:00:00.000+05:30`;
-    } else {
-      raw = raw.replace(' ', 'T');
-      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) {
-        raw = `${raw}:${isEnd ? '59.999' : '00.000'}+05:30`;
-      } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(raw)) {
-        raw = `${raw}${isEnd ? '.999' : '.000'}+05:30`;
-      } else if (isEnd && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/i.test(raw)) {
-        // Make end second inclusive through .999ms (e.g. 23:59:59 IST covers the full final second)
-        const tzMatch = raw.match(/(Z|[+-]\d{2}:\d{2})$/i);
-        if (tzMatch) {
-          raw = raw.slice(0, -tzMatch[1].length) + '.999' + tzMatch[1];
-        }
-      }
-    }
-
-    const ms = Date.parse(raw);
+    const ms = Date.parse(String(value).trim());
     return Number.isNaN(ms) ? NaN : ms;
+  }
+
+  function getEffectiveCategory(item) {
+    if (window.CC_UPDATES_UTIL && typeof window.CC_UPDATES_UTIL.getEffectiveCategory === 'function') {
+      return window.CC_UPDATES_UTIL.getEffectiveCategory(item);
+    }
+    return (item && item.category) || 'general';
   }
 
   function normalizePopupType(rawType) {
@@ -266,12 +254,16 @@
 
     const heading = pick(popup.heading || item.title, lang);
     const subheading = pick(popup.subheading || item.summary, lang);
-    const badgeLabel = pick(item.badgeLabel, lang);
+    const effectiveCat = getEffectiveCategory(item);
+    const isHighlight = effectiveCat === 'pinned' || effectiveCat === 'featured';
+    const isReverted = effectiveCat !== item.category;
+    const badgeLabel = isReverted ? '' : pick(item.badgeLabel, lang);
     const kicker = pick(item.kicker, lang) || badgeLabel;
-    const isHighlight = item.category === 'pinned' || item.category === 'featured';
-    const iconCls = item.category === 'featured'
+    const iconCls = effectiveCat === 'featured'
       ? 'fa-solid fa-sparkles gradient-icon'
-      : (item.badgeIcon || 'fa-solid fa-bell');
+      : (isReverted
+        ? (effectiveCat === 'timings' ? 'fa-solid fa-clock' : 'fa-solid fa-bell')
+        : (item.badgeIcon || 'fa-solid fa-bell'));
     const ctaText = pick(popup.ctaLabel, lang) || t.readMore;
     const href = getUpdateHref(item.slug);
 
@@ -288,7 +280,7 @@
         </div>
         <div class="cc-popup-body">
           ${isHighlight && badgeLabel ? `
-            <span class="cc-popup-badge cc-popup-badge--${escapeHtml(item.category)}">
+            <span class="cc-popup-badge cc-popup-badge--${escapeHtml(effectiveCat)}">
               <i class="${escapeHtml(iconCls)}" aria-hidden="true"></i>
               <span>${escapeHtml(badgeLabel)}</span>
             </span>
@@ -333,7 +325,26 @@
     }
   }
 
-  function showUpdatePopup(item) {
+  function preloadPopupImages(dialog, timeoutMs) {
+    const imgs = Array.from(dialog.querySelectorAll('img'));
+    if (!imgs.length) return Promise.resolve();
+
+    const loaders = imgs.map((img) => {
+      if (img.complete) return Promise.resolve();
+      return new Promise((resolve) => {
+        const done = () => resolve();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+    });
+
+    return Promise.race([
+      Promise.all(loaders),
+      new Promise((resolve) => setTimeout(resolve, timeoutMs))
+    ]);
+  }
+
+  async function showUpdatePopup(item) {
     if (!item || document.querySelector('.cc-update-popup')) return;
 
     const id = getPopupId(item);
@@ -394,6 +405,9 @@
     });
 
     document.body.appendChild(dialog);
+    await preloadPopupImages(dialog, 2500);
+    if (!dialog.isConnected) return;
+
     if (typeof dialog.showModal === 'function') {
       dialog.showModal();
     } else {
@@ -426,9 +440,9 @@
     }, delay);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  if (document.readyState === 'complete') {
     init();
+  } else {
+    window.addEventListener('load', init, { once: true });
   }
 })();

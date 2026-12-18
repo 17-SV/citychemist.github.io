@@ -135,11 +135,11 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="theme-switch" role="group" aria-label="Theme">
           <button type="button" class="theme-btn" data-theme-value="light" aria-label="Light theme">
             <i class="fa-solid fa-sun"></i>
-            <span class="theme-label">LIGHT</span>
+            <span class="theme-label">Light</span>
           </button>
           <button type="button" class="theme-btn" data-theme-value="dark" aria-label="Dark theme">
             <i class="fa-solid fa-moon"></i>
-            <span class="theme-label">DARK</span>
+            <span class="theme-label">Dark</span>
           </button>
         </div>
       `;

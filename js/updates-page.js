@@ -67,16 +67,50 @@
   }
 
   function getUpdateHref(slug) {
-    return `${ASSET_BASE}update/${slug}.html`;
+    return `${ASSET_BASE}update/${slug}`;
   }
 
   function getUpdatesListHref() {
-    return `${ASSET_BASE}updates.html`;
+    return `${ASSET_BASE}updates`;
+  }
+
+  function getEffectiveCategory(item) {
+    if (window.CC_UPDATES_UTIL && typeof window.CC_UPDATES_UTIL.getEffectiveCategory === 'function') {
+      return window.CC_UPDATES_UTIL.getEffectiveCategory(item);
+    }
+    return (item && item.category) || 'general';
+  }
+
+  function getCategoryPriority(cat) {
+    if (window.CC_UPDATES_UTIL && typeof window.CC_UPDATES_UTIL.getCategoryPriority === 'function') {
+      return window.CC_UPDATES_UTIL.getCategoryPriority(cat);
+    }
+    if (cat === 'pinned') return 2;
+    if (cat === 'featured') return 1;
+    return 0;
+  }
+
+  function getCardPresentation(item, lang, t) {
+    const effectiveCat = getEffectiveCategory(item);
+    const isHighlight = effectiveCat === 'pinned' || effectiveCat === 'featured';
+    const isReverted = effectiveCat !== item.category;
+    const badgeLabel = isReverted
+      ? (t[effectiveCat] || t.general)
+      : (pick(item.badgeLabel, lang) || t[effectiveCat] || t.general);
+    const iconCls = effectiveCat === 'featured'
+      ? 'fa-solid fa-sparkles gradient-icon'
+      : (isReverted
+        ? (effectiveCat === 'timings' ? 'fa-solid fa-clock' : 'fa-solid fa-newspaper')
+        : (item.badgeIcon || (effectiveCat === 'pinned' ? 'fa-solid fa-thumbtack' : 'fa-solid fa-newspaper')));
+    return { effectiveCat, isHighlight, badgeLabel, iconCls };
   }
 
   function getSortedUpdates() {
     if (!Array.isArray(window.CC_UPDATES)) return [];
     return [...window.CC_UPDATES].sort((a, b) => {
+      const pa = getCategoryPriority(getEffectiveCategory(a));
+      const pb = getCategoryPriority(getEffectiveCategory(b));
+      if (pb !== pa) return pb - pa;
       const da = a.publishedAt ? Date.parse(a.publishedAt) : 0;
       const db = b.publishedAt ? Date.parse(b.publishedAt) : 0;
       return db - da;
@@ -136,20 +170,15 @@
     grid.innerHTML = items.map(item => {
       const title = pick(item.title, lang);
       const summary = pick(item.summary, lang);
-      const badgeLabel = pick(item.badgeLabel, lang);
+      const { effectiveCat, isHighlight, badgeLabel, iconCls } = getCardPresentation(item, lang, t);
       const kickerLabel = pick(item.kicker, lang) || badgeLabel;
       const date = pick(item.date, lang);
       const readTime = pick(item.readTime, lang);
-      const imgAlt = pick(item.imageAlt, lang) || title;
-      const isHighlightCard = item.category === 'pinned' || item.category === 'featured';
-      const iconCls = item.category === 'featured'
-        ? 'fa-solid fa-sparkles gradient-icon'
-        : (item.badgeIcon || 'fa-solid fa-newspaper');
 
       return `
-        <a class="update-card update-card--${item.category}" href="${getUpdateHref(item.slug)}">
-          ${isHighlightCard ? `
-            <span class="update-card-tag update-card-tag--${item.category}">
+        <a class="update-card update-card--${effectiveCat}" href="${getUpdateHref(item.slug)}">
+          ${isHighlight ? `
+            <span class="update-card-tag update-card-tag--${effectiveCat}">
               <i class="${iconCls}"></i>
               <span>${badgeLabel}</span>
             </span>
@@ -198,7 +227,8 @@
 
     const title = pick(item.title, lang);
     const summary = pick(item.summary, lang);
-    const badgeLabel = pick(item.badgeLabel, lang);
+    const { badgeLabel } = getCardPresentation(item, lang, t);
+    const crumbLabel = pick(item.kicker, lang) || badgeLabel;
     const date = pick(item.date, lang);
     const readTime = pick(item.readTime, lang);
     const imgAlt = pick(item.imageAlt, lang) || title;
@@ -223,7 +253,7 @@
         <div class="update-article-crumb">
           <a href="${getUpdatesListHref()}">${t.updatesCrumb}</a>
           <span>/</span>
-          <span class="update-article-crumb-cat">${badgeLabel.toUpperCase()}</span>
+          <span class="update-article-crumb-cat">${crumbLabel.toUpperCase()}</span>
         </div>
 
         <h1 class="update-article-title">${title}</h1>
@@ -268,23 +298,20 @@
           <h2 class="update-related-heading">${t.moreUpdates}</h2>
           <div class="updates-grid updates-grid--related">
             ${related.map(r => {
-      const isHighlightRel = r.category === 'pinned' || r.category === 'featured';
-      const relIconCls = r.category === 'featured'
-        ? 'fa-solid fa-sparkles gradient-icon'
-        : (r.badgeIcon || 'fa-solid fa-newspaper');
+      const { effectiveCat, isHighlight, badgeLabel: relBadge, iconCls: relIconCls } = getCardPresentation(r, lang, t);
       return `
-              <a class="update-card update-card--${r.category}" href="${getUpdateHref(r.slug)}">
-                ${isHighlightRel ? `
-                  <span class="update-card-tag update-card-tag--${r.category}">
+              <a class="update-card update-card--${effectiveCat}" href="${getUpdateHref(r.slug)}">
+                ${isHighlight ? `
+                  <span class="update-card-tag update-card-tag--${effectiveCat}">
                     <i class="${relIconCls}"></i>
-                    <span>${pick(r.badgeLabel, lang)}</span>
+                    <span>${relBadge}</span>
                   </span>
                 ` : ''}
                 <div class="update-card-media">
                   ${renderCoverMedia(r)}
                 </div>
                 <div class="update-card-body">
-                  <span class="update-card-kicker">${pick(r.kicker, lang) || pick(r.badgeLabel, lang)}</span>
+                  <span class="update-card-kicker">${pick(r.kicker, lang) || relBadge}</span>
                   <h3 class="update-card-title">${pick(r.title, lang)}</h3>
                   <p class="update-card-meta">${pick(r.date, lang)} &middot; ${pick(r.readTime, lang)}</p>
                   <span class="update-card-cta">
@@ -310,10 +337,10 @@
       themeMount.innerHTML = `
         <div class="theme-switch" role="group" aria-label="Theme switcher">
           <button type="button" class="theme-btn${currentTheme === 'light' ? ' active' : ''}" data-inline-theme="light">
-            <i class="fa-solid fa-sun"></i> <span>${lang === 'hi' ? 'लाइट' : 'LIGHT'}</span>
+            <i class="fa-solid fa-sun"></i> <span>${lang === 'hi' ? 'लाइट' : 'Light'}</span>
           </button>
           <button type="button" class="theme-btn${currentTheme === 'dark' ? ' active' : ''}" data-inline-theme="dark">
-            <i class="fa-solid fa-moon"></i> <span>${lang === 'hi' ? 'डार्क' : 'DARK'}</span>
+            <i class="fa-solid fa-moon"></i> <span>${lang === 'hi' ? 'डार्क' : 'Dark'}</span>
           </button>
         </div>
         <span class="update-inline-hint">${themeHint}</span>
@@ -397,7 +424,48 @@
     }
   }
 
+  function renderHomeUpdates() {
+    const grid = document.querySelector('#home-updates .Updates-grid');
+    if (!grid || !Array.isArray(window.CC_UPDATES)) return;
+
+    const lang = getLang();
+    const t = UI[lang];
+    const items = getSortedUpdates().slice(0, 3);
+
+    grid.innerHTML = items.map(item => {
+      const { effectiveCat, isHighlight, badgeLabel, iconCls } = getCardPresentation(item, lang, t);
+      const cardMod = isHighlight ? effectiveCat : 'general';
+      const tagModClass = isHighlight ? ` update-card-tag--${effectiveCat}` : '';
+      const kickerLabel = pick(item.kicker, lang) || badgeLabel;
+      const title = pick(item.title, lang);
+      const date = pick(item.date, lang);
+      const readTime = pick(item.readTime, lang);
+
+      return `
+        <a class="home-update-card home-update-card--${cardMod}" href="${getUpdateHref(item.slug)}">
+          <span class="update-card-tag${tagModClass}">
+            <i class="${iconCls}"></i>
+            <span>${badgeLabel}</span>
+          </span>
+          <div class="home-update-media">
+            ${renderCoverMedia(item)}
+          </div>
+          <div class="update-card-body">
+            <span class="update-card-kicker">${kickerLabel}</span>
+            <h3 class="update-card-title">${title}</h3>
+            <p class="update-card-meta">${date} &middot; ${readTime}</p>
+            <span class="update-card-cta">
+              <span>${t.readUpdate}</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
   function renderAll() {
+    renderHomeUpdates();
     renderUpdatesListing();
     renderUpdateDetail();
   }
