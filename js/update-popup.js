@@ -245,7 +245,7 @@
       if (animations.length > 0) {
         await Promise.race([
           Promise.allSettled(animations.map(a => a.finished)),
-          new Promise(resolve => setTimeout(resolve, 650))
+          new Promise(resolve => setTimeout(resolve, 900))
         ]);
       }
       if (!dialog.hasAttribute('data-closing')) return;
@@ -390,7 +390,7 @@
         if (!dialog.open && dialog.isConnected) {
           dialog.remove();
         }
-      }, 450);
+      }, 650);
     });
 
     document.body.appendChild(dialog);

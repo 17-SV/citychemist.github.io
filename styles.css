@@ -5894,9 +5894,10 @@ dialog.cc-update-popup {
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24), 0 4px 16px rgba(20, 122, 104, 0.12);
   overflow: hidden;
   opacity: 0;
+  will-change: opacity, transform;
   transition-property: opacity, transform, display, overlay;
-  transition-duration: 0.26s;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.48s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-behavior: allow-discrete;
 }
 
@@ -5911,7 +5912,8 @@ dialog.cc-update-popup:modal {
 
 dialog.cc-update-popup[open]:where(:not([data-closing])) {
   opacity: 1;
-  transition-duration: 0.34s;
+  transition-duration: 0.62s;
+  transition-timing-function: cubic-bezier(0.25, 0.72, 0.28, 1);
 }
 
 @starting-style {
@@ -5922,7 +5924,7 @@ dialog.cc-update-popup[open]:where(:not([data-closing])) {
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.cc-update-popup {
-    transform: translateY(14px) scale(0.96);
+    transform: translateY(22px) scale(0.95);
   }
 
   dialog.cc-update-popup[open]:where(:not([data-closing])) {
@@ -5931,7 +5933,7 @@ dialog.cc-update-popup[open]:where(:not([data-closing])) {
 
   @starting-style {
     dialog.cc-update-popup[open]:where(:not([data-closing])) {
-      transform: translateY(14px) scale(0.96);
+      transform: translateY(22px) scale(0.95);
     }
   }
 }
@@ -5943,8 +5945,8 @@ dialog.cc-update-popup::backdrop {
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
   transition-property: background-color, backdrop-filter, -webkit-backdrop-filter, display, overlay;
-  transition-duration: 0.26s;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.48s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-behavior: allow-discrete;
 }
 
@@ -5952,7 +5954,8 @@ dialog.cc-update-popup[open]:where(:not([data-closing]))::backdrop {
   background-color: rgba(15, 23, 42, 0.56);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  transition-duration: 0.34s;
+  transition-duration: 0.58s;
+  transition-timing-function: cubic-bezier(0.25, 0.72, 0.28, 1);
 }
 
 @starting-style {
@@ -5967,7 +5970,7 @@ dialog.cc-update-popup[open]:where(:not([data-closing]))::backdrop {
 
   dialog.cc-update-popup,
   dialog.cc-update-popup::backdrop {
-    transition-duration: 0.12s;
+    transition-duration: 0.15s;
   }
 }
 
