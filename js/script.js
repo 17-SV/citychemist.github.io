@@ -196,10 +196,37 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
+    function syncSidebarUpdatesSparkle() {
+      const updatesNavItem = sidebar.querySelector('.sidebar-item[data-link="/updates"]');
+      if (!updatesNavItem) return;
+      const existingSparkle = updatesNavItem.querySelector('.sidebar-updates-sparkle, .fa-sparkles');
+      const hasFeatured = Array.isArray(window.CC_UPDATES) && window.CC_UPDATES.some(item => {
+        const effective = (window.CC_UPDATES_UTIL && typeof window.CC_UPDATES_UTIL.getEffectiveCategory === 'function')
+          ? window.CC_UPDATES_UTIL.getEffectiveCategory(item)
+          : (item && item.category);
+        return effective === 'featured';
+      });
+
+      if (hasFeatured) {
+        if (!existingSparkle) {
+          const icon = document.createElement('i');
+          icon.className = 'fa-solid fa-sparkles gradient-icon sidebar-updates-sparkle';
+          icon.setAttribute('aria-hidden', 'true');
+          updatesNavItem.appendChild(icon);
+        }
+      } else if (existingSparkle) {
+        existingSparkle.remove();
+      }
+    }
+
     renderSidebarControls();
     applyTheme(getPreferredTheme());
     syncSidebarControlLabels();
-    document.addEventListener('cc:langchange', syncSidebarControlLabels);
+    syncSidebarUpdatesSparkle();
+    document.addEventListener('cc:langchange', () => {
+      syncSidebarControlLabels();
+      syncSidebarUpdatesSparkle();
+    });
   }
 
   if (window.CC_I18N && window.CC_I18N.getLang() === 'hi') {
