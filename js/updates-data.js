@@ -204,16 +204,6 @@ window.CC_UPDATES = [
     readTime: { en: "1 min read", hi: "1 मिनट पढ़ें" },
     image: "images/updates/holiUpdate.jpeg",
     imageAlt: { en: "Holi 2026 Holiday Notice", hi: "होली 2026 अवकाश सूचना" },
-    highlights: {
-      en: [
-        "Closed on: Wednesday, 4th March 2026",
-        "Regular hours resume: Thursday, 5th March 2026 (9:00 AM – 10:00 PM)"
-      ],
-      hi: [
-        "बंद रहेगा: बुधवार, 4 मार्च 2026",
-        "नियमित समय पुनः शुरू: गुरुवार, 5 मार्च 2026 (सुबह 9:00 – रात 10:00)"
-      ]
-    },
     body: {
       en: [
         "City Chemist will remain closed on <strong>4th March, 2026</strong> on the occasion of <strong>Holi</strong>.",
@@ -245,18 +235,6 @@ window.CC_UPDATES = [
     readTime: { en: "1 min read", hi: "1 मिनट पढ़ें" },
     image: "images/updates/dw.jpg",
     imageAlt: { en: "Diwali Timings Update 2025", hi: "दिवाली समय अपडेट 2025" },
-    highlights: {
-      en: [
-        "Festival Date: Monday, 20th October 2025",
-        "Diwali Store Hours: 9:00 AM – 6:00 PM",
-        "Normal Hours (9:00 AM – 10:00 PM) on all other days"
-      ],
-      hi: [
-        "त्योहार की तिथि: सोमवार, 20 अक्टूबर 2025",
-        "दिवाली का समय: सुबह 9:00 बजे – शाम 6:00 बजे",
-        "अन्य सभी दिनों में सामान्य समय (सुबह 9:00 – रात 10:00)"
-      ]
-    },
     body: {
       en: [
         "This Diwali, on <strong>20th October 2025</strong>, City Chemist will be open from <strong>9:00 AM to 6:00 PM</strong>.",
@@ -325,37 +303,31 @@ window.CC_UPDATES = [
     badgeIcon: "fa-solid fa-newspaper",
     badgeLabel: { en: "New Exterior", hi: "सामान्य अपडेट" },
     title: {
-      en: "New Look, Same Trusted Service: Refreshed Storefront & Better Parking",
-      hi: "नया रूप, वही भरोसेमंद सेवा: नया स्टोरफ्रंट और निःशुल्क पार्किंग"
+      en: "A Refreshed Storefront and Better-Organised Parking",
+      hi: "नया स्टोरफ्रंट और बेहतर व्यवस्थित पार्किंग"
     },
     summary: {
-      en: "After 10+ years serving Dehradun, City Chemist welcomes you with a refreshed storefront, wider counters, and free customer parking.",
-      hi: "देहरादून में 10+ वर्षों की सेवा के बाद, सिटी केमिस्ट अब नए रूप, तेज़ बिलिंग और निःशुल्क ग्राहक पार्किंग के साथ आपका स्वागत करता है।"
+      en: "For over 10 years, City Chemist has grown with you, adapting, improving, and striving to deliver greater comfort and reliable care. What began as a commitment to serving families in Nehru Colony continues today, as we welcome customers from across Dehradun.",
+      hi: "10 से अधिक वर्षों से सिटी केमिस्ट आपके साथ बढ़ा है, और लगातार सुधार करते हुए बेहतर सुविधा और भरोसेमंद सेवा देने का प्रयास करता रहा है। नेहरू कॉलोनी के परिवारों की सेवा की जो शुरुआत हुई थी, वह आज पूरे देहरादून के ग्राहकों के स्वागत के साथ जारी है।"
     },
     date: { en: "21 Sep 2025", hi: "21 सितंबर 2025" },
     readTime: { en: "2 min read", hi: "2 मिनट पढ़ें" },
-    image: "images/updates/update2.jpg",
+    image: "images/updates/new-exterior.png",
     imageAlt: { en: "City Chemist New Exterior Look", hi: "सिटी केमिस्ट का नया रूप" },
-    highlights: {
-      en: [
-        "Refreshed modern exterior at C-16 & C-17, Nehru Colony Rd",
-        "Dedicated free customer parking right outside the store"
-      ],
-      hi: [
-        "C-16 और C-17, नेहरू कॉलोनी रोड पर नया आधुनिक बाहरी रूप",
-        "स्टोर के बाहर ग्राहकों के लिए निःशुल्क पार्किंग की सुविधा",
-      ]
-    },
     body: {
       en: [
-        "For over 10 years, City Chemist has grown with you, adapting, improving, and striving to deliver greater comfort and reliable care.",
-        "City Chemist now welcomes you with a fresh new look, cleaner signage, wider billing counters, and dedicated <strong>free parking</strong> for our valued customers.",
-        "Whether you are visiting for daily prescriptions, orthopedic supports, or personal care essentials, our team is ready to serve you faster and better than ever."
+        "As our customers' needs have changed, we have listened to their feedback and worked to improve our service. These improvements are part of that effort.",
+        "We have upgraded our exterior with a cleaner storefront and clearer signage, while keeping the same familiar store you know.",
+        "We also worked on improving our existing parking outside the store. It is the same parking area we have always had, now better organized and easier to use so coming in and leaving feels less of a hassle.",
+        "We are grateful for the trust our community has placed in us over the past decade. Thank you for your continued support and valuable feedback.",
+        "While our store has a fresh look, you can expect the same team and the same care. We look forward to welcoming you."
       ],
       hi: [
-        "10 से अधिक वर्षों से, सिटी केमिस्ट आपके साथ बढ़ा है, और लगातार सुधार करते हुए आपको बेहतर सुविधा और विश्वसनीय सेवा देने का प्रयास करता रहा है।",
-        "सिटी केमिस्ट अब आपका स्वागत एक नए रूप, बेहतर व्यवस्था, तेज़ बिलिंग काउंटर और हमारे मूल्यवान ग्राहकों के लिए <strong>निःशुल्क पार्किंग</strong> के साथ करता है।",
-        "चाहे आप नियमित दवाइयों, ऑर्थोपेडिक सपोर्ट या पर्सनल केयर उत्पादों के लिए आएं, हमारी टीम आपकी सेवा के लिए हमेशा तत्पर है।"
+        "जैसे-जैसे हमारे ग्राहकों की जरूरतें बदली हैं, हमने उनके सुझावों को सुना है और अपनी सेवा को बेहतर बनाने पर काम किया है। ये सुधार उसी कोशिश का हिस्सा हैं।",
+        "हमने अपने स्टोर के बाहरी हिस्से को साफ स्टोरफ्रंट और स्पष्ट साइनेज के साथ अपग्रेड किया है, और वही जाना-पहचाना स्टोर बनाए रखा है जिसे आप जानते हैं।",
+        "हमने स्टोर के बाहर अपनी मौजूदा पार्किंग में भी सुधार किया है। यह वही पार्किंग क्षेत्र है जो हमारे पास पहले से था, अब यह पहले से बेहतर व्यवस्थित और उपयोग में आसान है ताकि आने-जाने में कम परेशानी हो।",
+        "पिछले एक दशक में हमारे समुदाय ने हम पर जो विश्वास दिखाया है, उसके लिए हम आभारी हैं। आपके निरंतर सहयोग और बहुमूल्य सुझावों के लिए धन्यवाद।",
+        "भले ही हमारे स्टोर को नया रूप मिला है, आपको वही टीम और वैसी ही देखभाल मिलेगी। हमें आपका स्वागत करने का इंतजार रहेगा।"
       ]
     }
   }

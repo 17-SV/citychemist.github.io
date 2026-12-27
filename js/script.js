@@ -287,6 +287,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const karwachauthDate = festivalsCfg.karwachauth?.date || '2026-10-29';
   const karwachauthHours = festivalsCfg.karwachauth?.hours || { open: 9, close: 20 };
 
+  const newYearDate = festivalsCfg.newYear?.date || '01-01';
+  const newYearHeaderDates = festivalsCfg.newYear?.headerDates || [
+    '01-01', '01-02', '01-03', '01-04', '01-05', '01-06', '01-07'
+  ];
+  const newYearHours = festivalsCfg.newYear?.hours || weekdayHours;
+
   const holidays = cfg.holidays || ['03-04'];
   const specialInfoDays = cfg.specialInfoDays || [
     {
@@ -347,11 +353,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const isDiwaliToday = matchesDate(now, diwaliDate);
     const isRakhiToday = matchesDate(now, rakhiDate);
     const isKarwachauthToday = matchesDate(now, karwachauthDate);
+    const isNewYearToday = matchesDate(now, newYearDate);
     const isHolidayTomorrow = isHoliday(tomorrow);
 
     const isDiwaliTomorrow = matchesDate(tomorrow, diwaliDate);
     const isRakhiTomorrow = matchesDate(tomorrow, rakhiDate);
     const isKarwachauthTomorrow = matchesDate(tomorrow, karwachauthDate);
+    const isNewYearTomorrow = matchesDate(tomorrow, newYearDate);
 
     // Business Hours Priority: Sunday normal hours take precedence over festival hours
     let todayHours;
@@ -363,6 +371,8 @@ document.addEventListener("DOMContentLoaded", function () {
       todayHours = rakhiHours;
     } else if (isKarwachauthToday) {
       todayHours = karwachauthHours;
+    } else if (isNewYearToday) {
+      todayHours = newYearHours;
     } else {
       todayHours = weekdayHours;
     }
@@ -376,6 +386,8 @@ document.addEventListener("DOMContentLoaded", function () {
       tomorrowHours = rakhiHours;
     } else if (isKarwachauthTomorrow) {
       tomorrowHours = karwachauthHours;
+    } else if (isNewYearTomorrow) {
+      tomorrowHours = newYearHours;
     } else {
       tomorrowHours = weekdayHours;
     }
@@ -400,6 +412,8 @@ document.addEventListener("DOMContentLoaded", function () {
           nextOpenHours = rakhiHours;
         } else if (matchesDate(checkDate, karwachauthDate)) {
           nextOpenHours = karwachauthHours;
+        } else if (matchesDate(checkDate, newYearDate)) {
+          nextOpenHours = newYearHours;
         } else {
           nextOpenHours = weekdayHours;
         }
@@ -1150,13 +1164,311 @@ document.addEventListener("DOMContentLoaded", function () {
         radial-gradient(circle at 50% 5%, rgba(255, 171, 145, 0.02) 0%, transparent 30%);
       background-attachment: fixed;
     }
+
+    /* ===== NEW YEAR STYLES (Clean Tiered Genda Ladis + Semi-Circle Toran) ===== */
+    .home-item.ny-note {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #ffffff 42%, #fffaf2 68%, #fff3df 100%);
+      border-radius: 14px;
+      padding: 32px 38px 16px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(217, 119, 6, 0.1), inset 0 0 28px rgba(245, 158, 11, 0.05);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .home-item.ny-note {
+        animation: holiFadeIn 0.5s ease-out;
+      }
+    }
+
+    /* Symmetrical vertical 2D marigold ladis framing both sides */
+    .ny-ladi {
+      position: absolute;
+      top: 0;
+      width: 12px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ny-ladi::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 6px;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: rgba(160, 128, 86, 0.42);
+    }
+    .ny-ladi--l1 { left: 6px;  height: 94%; }
+    .ny-ladi--l2 { left: 20px; height: 58%; }
+    .ny-ladi--r1 { right: 6px;  height: 94%; }
+    .ny-ladi--r2 { right: 20px; height: 58%; }
+
+    /* Multiple scalloped curved toran folds hanging across the top */
+    .ny-toran {
+      position: absolute;
+      top: 0;
+      left: 26px;
+      right: 26px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ny-toran-string {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ny-toran-string path {
+      stroke: rgba(160, 128, 86, 0.45);
+    }
+
+    /* Small, crisp 2D genda blooms with subtle spacing */
+    .ny-genda {
+      position: absolute;
+      left: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+    }
+    .ny-genda svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ny-sutli-tail {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 1px;
+      height: 6px;
+      transform: translateX(-50%) rotate(var(--r, 5deg));
+      background: rgba(190, 175, 148, 0.85);
+      border-radius: 1px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ny-title-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+    .ny-title {
+      position: relative;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+      color: #b45309;
+    }
+    .ny-subtitle {
+      position: relative;
+      z-index: 1;
+      font-size: 0.72rem;
+      color: #6b7280;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .ny-timing {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      font-size: 0.73rem;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .ny-status {
+      position: relative;
+      z-index: 1;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 12px;
+      margin-bottom: 7px;
+      line-height: 1.4;
+    }
+    .ny-status--open   { color: #1db280; }
+    .ny-status--soon   { color: #e6a000; }
+    .ny-status--closed { color: #cc3333; }
+    .ny-time-info {
+      color: #888;
+      font-weight: 500;
+      font-size: 0.91rem;
+    }
+    .ny-bg-effect {
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(245, 158, 11, 0.03) 0%, transparent 25%),
+        radial-gradient(circle at 90% 85%, rgba(234, 88, 12, 0.025) 0%, transparent 25%),
+        radial-gradient(circle at 50% 5%, rgba(251, 191, 36, 0.02) 0%, transparent 30%);
+      background-attachment: fixed;
+    }
+
+    /* Marigold petal CSS variables so dark mode renders matte flowers, not glowing LEDs */
+    .home-item.ny-note,
+    #header-festive-decor {
+      --ny-go-outer: #ea580c;
+      --ny-go-mid: #f97316;
+      --ny-go-core: #c2410c;
+      --ny-gy-outer: #eab308;
+      --ny-gy-mid: #facc15;
+      --ny-gy-core: #b45309;
+    }
+
+    /* New Year Dark Theme (soft warm charcoal + matte marigold hues, no LED glow) */
+    [data-theme="dark"] .home-item.ny-note,
+    [data-theme="dark"] #header-festive-decor {
+      --ny-go-outer: #c45c17;
+      --ny-go-mid: #d97528;
+      --ny-go-core: #943d0b;
+      --ny-gy-outer: #c49218;
+      --ny-gy-mid: #d6a527;
+      --ny-gy-core: #8c640c;
+    }
+    [data-theme="dark"] .home-item.ny-note {
+      background: radial-gradient(ellipse at 50% 50%, #2a2a2a 0%, #262522 68%, #2e271e 100%);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      color: #f1f5f9;
+    }
+    [data-theme="dark"] .ny-ladi::before {
+      background: rgba(190, 165, 130, 0.28);
+    }
+    [data-theme="dark"] .ny-toran-string path {
+      stroke: rgba(190, 165, 130, 0.28);
+    }
+    [data-theme="dark"] .ny-sutli-tail {
+      background: rgba(196, 178, 150, 0.45);
+    }
+    [data-theme="dark"] .ny-title {
+      color: #e6b850;
+    }
+    [data-theme="dark"] .ny-subtitle {
+      color: #aeb5bf;
+    }
+    [data-theme="dark"] .ny-timing {
+      color: #e6c678;
+      border-color: rgba(217, 179, 102, 0.28);
+      background: rgba(217, 155, 45, 0.1);
+    }
+    [data-theme="dark"] .ny-status--open   { color: #34d399; }
+    [data-theme="dark"] .ny-status--soon   { color: #eab308; }
+    [data-theme="dark"] .ny-status--closed { color: #f87171; }
+    [data-theme="dark"] .ny-time-info {
+      color: #cbd5e1;
+    }
+
+    /* ===== HEADER FESTIVE DECORATION (New Year Genda Phool Toran & Ladis) ===== */
+    .header.header-festive-ny {
+      background: radial-gradient(ellipse at center, #ffffff 42%, #fffaf2 68%, #fff3df 100%);
+      border-bottom: 1.5px solid rgba(217, 119, 6, 0.25);
+    }
+    [data-theme="dark"] .header.header-festive-ny {
+      background: radial-gradient(ellipse at 50% 50%, #2a2a2a 0%, #252421 68%, #2d261d 100%);
+      border-bottom-color: rgba(180, 130, 50, 0.3);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+    .header.header-festive-ny .header-left,
+    .header.header-festive-ny .header-center,
+    .header.header-festive-ny .header-right {
+      position: relative;
+      z-index: 1;
+    }
+    #header-festive-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .header-ny-toran {
+      position: absolute;
+      top: 0;
+      left: 10px;
+      right: 10px;
+      height: 17px;
+      pointer-events: none;
+    }
+    .header-ny-toran .ny-toran-string {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .header-ny-toran .ny-toran-string path {
+      stroke: rgba(160, 128, 86, 0.4);
+    }
+    [data-theme="dark"] .header-ny-toran .ny-toran-string path {
+      stroke: rgba(190, 165, 130, 0.28);
+    }
+    .header-ny-ladi {
+      position: absolute;
+      top: 0;
+      width: 10px;
+      pointer-events: none;
+    }
+    .header-ny-ladi::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 5px;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: rgba(160, 128, 86, 0.4);
+    }
+    [data-theme="dark"] .header-ny-ladi::before {
+      background: rgba(190, 165, 130, 0.28);
+    }
+    .header-ny-tag {
+      position: absolute;
+      right: 38px;
+      top: 60%;
+      transform: translateY(-50%);
+      font-family: 'Samarkan', 'Montserrat', sans-serif;
+      font-size: 2.06rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #b86314;
+      opacity: 0.86;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) {
+      .header-ny-tag {
+        right: 52px;
+        font-size: 2.38rem;
+      }
+    }
+    [data-theme="dark"] .header-ny-tag {
+      color: #d4a24c;
+      opacity: 0.88;
+    }
+    .header-ny-ladi--l1 { left: 4px;  height: 90%; }
+    .header-ny-ladi--l2 { left: 14px; height: 60%; }
+    .header-ny-ladi--r1 { right: 4px;  height: 90%; }
+    .header-ny-ladi--r2 { right: 14px; height: 60%; }
+    .header-ny-ladi--mid { height: 54%; }
+    .header-ny-ladi--short { height: 40%; }
+    .header-ny-ladi .ny-sutli-tail {
+      height: 5px;
+    }
 `;
       document.head.appendChild(styleTag);
     }
 
-    const BG_EFFECT_CLASSES = ['holi-bg-effect', 'diwali-bg-effect', 'rakhi-bg-effect', 'kc-bg-effect'];
-    const NOTE_CARD_CLASSES = ['holi-note', 'diwali-note', 'info-day-note', 'rakhi-note', 'kc-note'];
-    const OVERLAY_IDS = ['holi-overlay', 'diwali-overlay', 'info-day-overlay', 'rakhi-overlay', 'kc-overlay'];
+    const BG_EFFECT_CLASSES = ['holi-bg-effect', 'diwali-bg-effect', 'rakhi-bg-effect', 'kc-bg-effect', 'ny-bg-effect'];
+    const NOTE_CARD_CLASSES = ['holi-note', 'diwali-note', 'info-day-note', 'rakhi-note', 'kc-note', 'ny-note'];
+    const OVERLAY_IDS = ['holi-overlay', 'diwali-overlay', 'info-day-overlay', 'rakhi-overlay', 'kc-overlay', 'ny-overlay'];
 
     function setBodyBgEffect(activeClass) {
       BG_EFFECT_CLASSES.forEach(cls => document.body.classList.toggle(cls, cls === activeClass));
@@ -1248,6 +1560,11 @@ document.addEventListener("DOMContentLoaded", function () {
       clearFestiveNoteInlineStyles();
       setBodyBgEffect('rakhi-bg-effect');
       ({ statusMessage, timeInfoMessage, statusClass, statusIcon } = computeOpenStatus());
+    } else if (isNewYearToday) {
+      festiveNote = 'newYear';
+      clearFestiveNoteInlineStyles();
+      setBodyBgEffect('ny-bg-effect');
+      ({ statusMessage, timeInfoMessage, statusClass, statusIcon } = computeOpenStatus(true));
     } else {
       setBodyBgEffect(null);
       if (festiveNoteElement) {
@@ -1657,6 +1974,108 @@ document.addEventListener("DOMContentLoaded", function () {
       `;
       setActiveOverlay('rakhi-overlay', 'rakhi-note');
 
+    } else if (isNewYearToday && homeItemElement) {
+      // New Year card with traditional Indian marigold flower ladi on sides
+      if (statusElement) statusElement.style.display = 'none';
+      if (timeInfoElement) timeInfoElement.style.display = 'none';
+      if (festiveNoteElement) festiveNoteElement.style.display = 'none';
+
+      let nyOverlay = document.getElementById('ny-overlay');
+      if (!nyOverlay) {
+        nyOverlay = document.createElement('div');
+        nyOverlay.id = 'ny-overlay';
+        homeItemElement.insertBefore(nyOverlay, businessHoursBox);
+      }
+
+      const displayYear = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+      const isSunday = currentDay === 0;
+      const isModifiedHours = !isSunday && (
+        todayHours.open !== weekdayHours.open || todayHours.close !== weekdayHours.close
+      );
+      const nyTitleBase = tr('happyNewYear', null, 'Happy New Year!');
+      const nyTitleText = nyTitleBase.includes('!')
+        ? nyTitleBase.replace('!', ` ${displayYear}!`)
+        : `${nyTitleBase} ${displayYear}`;
+      const nyWishText = tr('newYearWish', null, 'Wishing you a healthy & joyful year ahead.');
+      const nyTimingHtml = isModifiedHours
+        ? `<div class="ny-timing">${tr('newYearHours', { open: formatTime(todayHours.open), close: formatTime(todayHours.close) }, `New Year Hours: ${formatTime(todayHours.open)} – ${formatTime(todayHours.close)}`)}</div>`
+        : '';
+
+      // Clean flat 2D marigold blossoms (CSS vars keep dark mode matte instead of glowing)
+      const gendaOrangeSvg = `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 1 C11.4 1, 12.4 2.1, 12.1 3.4 C13.4 2.6, 15 3.1, 15.2 4.5 C16.6 4.4, 17.6 5.5, 17.2 6.8 C18.5 7.4, 18.8 8.9, 17.9 10 C18.8 11.1, 18.5 12.6, 17.2 13.2 C17.6 14.5, 16.6 15.6, 15.2 15.5 C15 16.9, 13.4 17.4, 12.1 16.6 C12.4 17.9, 11.4 19, 10 19 C8.6 19, 7.6 17.9, 7.9 16.6 C6.6 17.4, 5 16.9, 4.8 15.5 C3.4 15.6, 2.4 14.5, 2.8 13.2 C1.5 12.6, 1.2 11.1, 2.1 10 C1.2 8.9, 1.5 7.4, 2.8 6.8 C2.4 5.5, 3.4 4.4, 4.8 4.5 C5 3.1, 6.6 2.6, 7.9 3.4 C7.6 2.1, 8.6 1, 10 1 Z" fill="var(--ny-go-outer, #ea580c)"/>
+        <circle cx="10" cy="10" r="4.6" fill="var(--ny-go-mid, #f97316)"/>
+        <circle cx="10" cy="10" r="1.9" fill="var(--ny-go-core, #c2410c)"/>
+      </svg>`;
+
+      const gendaYellowSvg = `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 1 C11.4 1, 12.4 2.1, 12.1 3.4 C13.4 2.6, 15 3.1, 15.2 4.5 C16.6 4.4, 17.6 5.5, 17.2 6.8 C18.5 7.4, 18.8 8.9, 17.9 10 C18.8 11.1, 18.5 12.6, 17.2 13.2 C17.6 14.5, 16.6 15.6, 15.2 15.5 C15 16.9, 13.4 17.4, 12.1 16.6 C12.4 17.9, 11.4 19, 10 19 C8.6 19, 7.6 17.9, 7.9 16.6 C6.6 17.4, 5 16.9, 4.8 15.5 C3.4 15.6, 2.4 14.5, 2.8 13.2 C1.5 12.6, 1.2 11.1, 2.1 10 C1.2 8.9, 1.5 7.4, 2.8 6.8 C2.4 5.5, 3.4 4.4, 4.8 4.5 C5 3.1, 6.6 2.6, 7.9 3.4 C7.6 2.1, 8.6 1, 10 1 Z" fill="var(--ny-gy-outer, #eab308)"/>
+        <circle cx="10" cy="10" r="4.6" fill="var(--ny-gy-mid, #facc15)"/>
+        <circle cx="10" cy="10" r="1.9" fill="var(--ny-gy-core, #b45309)"/>
+      </svg>`;
+
+      function buildGendaLadi(count, colors, tailRot) {
+        const step = count > 1 ? 82 / (count - 1) : 0;
+        const items = colors.slice(0, count).map((c, idx) => {
+          const top = Math.round(7 + idx * step);
+          const w = idx % 2 === 0 ? 8.5 : 8;
+          const rot = ((idx * 13) % 24) - 12;
+          const svg = c === 'y' ? gendaYellowSvg : gendaOrangeSvg;
+          return `<div class="ny-genda" style="top:${top}%;width:${w}px;height:${w}px;--r:${rot}deg;z-index:${idx + 1};">${svg}</div>`;
+        }).join('');
+        return `${items}<div class="ny-sutli-tail" style="--r:${tailRot}deg;"></div>`;
+      }
+
+      // Build multiple separate scalloped curved toran folds across the top
+      function buildToranFolds(folds) {
+        let paths = '';
+        let flowers = '';
+        let z = 1;
+        folds.forEach((f) => {
+          const midX = (f.x0 + f.x1) / 2;
+          paths += `<path d="M ${f.x0} 0 Q ${midX} ${f.cy} ${f.x1} 0" fill="none" stroke-width="0.9" vector-effect="non-scaling-stroke"/>`;
+          const count = f.colors.length;
+          f.colors.forEach((c, idx) => {
+            const t = (idx + 0.5) / count;
+            const xPct = (1 - t) * (1 - t) * f.x0 + 2 * (1 - t) * t * midX + t * t * f.x1;
+            const yPct = 2 * (1 - t) * t * f.cy;
+            const w = idx % 2 === 0 ? 8 : 7.5;
+            const rot = ((idx * 17) % 24) - 12;
+            const svg = c === 'y' ? gendaYellowSvg : gendaOrangeSvg;
+            flowers += `<div class="ny-genda" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;width:${w}px;height:${w}px;--r:${rot}deg;z-index:${z++};">${svg}</div>`;
+          });
+        });
+        return `<svg class="ny-toran-string" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${paths}</svg>${flowers}`;
+      }
+
+      const toranFolds = [
+        { x0: 0,    x1: 33.3, cy: 128, colors: ['o','y','o','y','o','y'] },
+        { x0: 33.3, x1: 66.7, cy: 152, colors: ['o','o','y','y','o','o','y'] },
+        { x0: 66.7, x1: 100,  cy: 128, colors: ['y','o','y','o','y','o'] }
+      ];
+
+      // 2 vertical tiered ladis per side + 3 scalloped toran folds across the top
+      const ladisHtml = `
+        <div class="ny-toran" aria-hidden="true">${buildToranFolds(toranFolds)}</div>
+        <div class="ny-ladi ny-ladi--l1" aria-hidden="true">${buildGendaLadi(12, ['o','o','o','y','y','y','o','o','o','y','y','o'], 6)}</div>
+        <div class="ny-ladi ny-ladi--l2" aria-hidden="true">${buildGendaLadi(7,  ['y','y','o','o','o','y','y'], -5)}</div>
+        <div class="ny-ladi ny-ladi--r1" aria-hidden="true">${buildGendaLadi(12, ['y','y','y','o','o','o','y','y','y','o','o','y'], -6)}</div>
+        <div class="ny-ladi ny-ladi--r2" aria-hidden="true">${buildGendaLadi(7,  ['o','o','y','y','y','o','o'], 5)}</div>
+      `;
+
+      nyOverlay.innerHTML = `
+        ${ladisHtml}
+        <div class="ny-title-row">
+          <div class="ny-title">${nyTitleText}</div>
+        </div>
+        <div class="ny-subtitle">${nyWishText}</div>
+        ${nyTimingHtml}
+        <div class="ny-status ny-status--${statusClass}">
+          ${statusMessage} ${statusIcon} <span class="ny-time-info">${timeInfoMessage}</span>
+        </div>
+      `;
+      setActiveOverlay('ny-overlay', 'ny-note');
+
     } else if (isInfoDayToday && homeItemElement) {
       // Info day card, informational overlay with normal business status
       if (statusElement) statusElement.style.display = 'none';
@@ -1728,6 +2147,8 @@ document.addEventListener("DOMContentLoaded", function () {
         homeItemElement.style.borderColor = isDark ? '#8a1c1c' : '#b71c1c';
       } else if (isRakhiToday) {
         homeItemElement.style.borderColor = isDark ? '#a83c00' : '#e65100';
+      } else if (isNewYearToday) {
+        homeItemElement.style.borderColor = isDark ? '#9a6d20' : '#f59e0b';
       } else if (isInfoDayToday) {
         homeItemElement.style.borderColor = isDark ? '#1d4ed8' : '#2563eb';
       } else if (isHolidayToday) {
@@ -1740,7 +2161,139 @@ document.addEventListener("DOMContentLoaded", function () {
             : (isDark ? '#991b1b' : '#ff0000');
       }
     }
+
+    // 🎀 Festive Top Header Decoration (runs on all pages with .header)
+    // Header shows for New Year week (Jan 1–7); business hours card shows on Jan 1 only
+    const isNewYearHeaderActive = isNewYearToday || newYearHeaderDates.some(d => matchesDate(now, d));
+    const headerFestival = isNewYearHeaderActive ? 'newYear' : festiveNote;
+    const displayYearForHeader = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+    updateHeaderDecoration(headerFestival, displayYearForHeader);
   } // End of updateBusinessStatus
+
+  // Clean flat 2D marigold SVGs shared by header decoration (matte in dark mode)
+  const HEADER_GENDA_ORANGE = `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 1 C11.4 1, 12.4 2.1, 12.1 3.4 C13.4 2.6, 15 3.1, 15.2 4.5 C16.6 4.4, 17.6 5.5, 17.2 6.8 C18.5 7.4, 18.8 8.9, 17.9 10 C18.8 11.1, 18.5 12.6, 17.2 13.2 C17.6 14.5, 16.6 15.6, 15.2 15.5 C15 16.9, 13.4 17.4, 12.1 16.6 C12.4 17.9, 11.4 19, 10 19 C8.6 19, 7.6 17.9, 7.9 16.6 C6.6 17.4, 5 16.9, 4.8 15.5 C3.4 15.6, 2.4 14.5, 2.8 13.2 C1.5 12.6, 1.2 11.1, 2.1 10 C1.2 8.9, 1.5 7.4, 2.8 6.8 C2.4 5.5, 3.4 4.4, 4.8 4.5 C5 3.1, 6.6 2.6, 7.9 3.4 C7.6 2.1, 8.6 1, 10 1 Z" fill="var(--ny-go-outer, #ea580c)"/>
+    <circle cx="10" cy="10" r="4.6" fill="var(--ny-go-mid, #f97316)"/>
+    <circle cx="10" cy="10" r="1.9" fill="var(--ny-go-core, #c2410c)"/>
+  </svg>`;
+  const HEADER_GENDA_YELLOW = `<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 1 C11.4 1, 12.4 2.1, 12.1 3.4 C13.4 2.6, 15 3.1, 15.2 4.5 C16.6 4.4, 17.6 5.5, 17.2 6.8 C18.5 7.4, 18.8 8.9, 17.9 10 C18.8 11.1, 18.5 12.6, 17.2 13.2 C17.6 14.5, 16.6 15.6, 15.2 15.5 C15 16.9, 13.4 17.4, 12.1 16.6 C12.4 17.9, 11.4 19, 10 19 C8.6 19, 7.6 17.9, 7.9 16.6 C6.6 17.4, 5 16.9, 4.8 15.5 C3.4 15.6, 2.4 14.5, 2.8 13.2 C1.5 12.6, 1.2 11.1, 2.1 10 C1.2 8.9, 1.5 7.4, 2.8 6.8 C2.4 5.5, 3.4 4.4, 4.8 4.5 C5 3.1, 6.6 2.6, 7.9 3.4 C7.6 2.1, 8.6 1, 10 1 Z" fill="var(--ny-gy-outer, #eab308)"/>
+    <circle cx="10" cy="10" r="4.6" fill="var(--ny-gy-mid, #facc15)"/>
+    <circle cx="10" cy="10" r="1.9" fill="var(--ny-gy-core, #b45309)"/>
+  </svg>`;
+
+  function ensureSamarkanFont() {
+    if (document.getElementById('samarkan-font-link')) return;
+    const link = document.createElement('link');
+    link.id = 'samarkan-font-link';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.cdnfonts.com/css/samarkan';
+    document.head.appendChild(link);
+  }
+
+  let lastHeaderDecorKey = '';
+  let lastHeaderFestival = '';
+  let lastHeaderYear = '';
+
+  function updateHeaderDecoration(activeFestival, displayYear) {
+    const header = document.querySelector('.header');
+    if (!header) return;
+
+    const yearText = displayYear || lastHeaderYear || (new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear());
+    lastHeaderFestival = activeFestival || '';
+    lastHeaderYear = yearText;
+    header.classList.toggle('header-festive-ny', activeFestival === 'newYear');
+
+    let decor = document.getElementById('header-festive-decor');
+    if (activeFestival !== 'newYear') {
+      if (decor) decor.remove();
+      lastHeaderDecorKey = '';
+      return;
+    }
+
+    ensureSamarkanFont();
+
+    if (!decor) {
+      decor = document.createElement('div');
+      decor.id = 'header-festive-decor';
+      decor.setAttribute('aria-hidden', 'true');
+      header.insertBefore(decor, header.firstChild);
+    }
+
+    const innerWidth = Math.max(200, header.clientWidth - 20);
+    const foldCount = Math.max(3, Math.round(innerWidth / 115));
+    const isWide = header.clientWidth >= 768;
+    const renderKey = `${activeFestival}:${foldCount}:${isWide ? 'w' : 'n'}:${yearText}`;
+    if (renderKey === lastHeaderDecorKey) return;
+    lastHeaderDecorKey = renderKey;
+
+    const foldWidth = 100 / foldCount;
+    let paths = '';
+    let flowers = '';
+    let z = 1;
+
+    for (let i = 0; i < foldCount; i++) {
+      const x0 = i * foldWidth;
+      const x1 = (i + 1) * foldWidth;
+      const midX = (x0 + x1) / 2;
+      const cy = i % 2 === 0 ? 132 : 148;
+      paths += `<path d="M ${x0.toFixed(2)} 0 Q ${midX.toFixed(2)} ${cy} ${x1.toFixed(2)} 0" fill="none" stroke-width="0.85" vector-effect="non-scaling-stroke"/>`;
+
+      const fCount = 10;
+      for (let j = 0; j < fCount; j++) {
+        const t = (j + 0.5) / fCount;
+        const xPct = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * midX + t * t * x1;
+        const yPct = 2 * (1 - t) * t * cy;
+        const isYellow = (i + j) % 2 === 1;
+        const w = j % 2 === 0 ? 7 : 6.5;
+        const rot = (((i * 7 + j * 13) % 24) - 12);
+        flowers += `<div class="ny-genda" style="left:${xPct.toFixed(2)}%;top:${yPct.toFixed(1)}%;width:${w}px;height:${w}px;--r:${rot}deg;z-index:${z++};">${isYellow ? HEADER_GENDA_YELLOW : HEADER_GENDA_ORANGE}</div>`;
+      }
+    }
+
+    const buildHeaderSideLadi = (colors, tailRot) => {
+      const step = 80 / (colors.length - 1);
+      return colors.map((c, idx) => {
+        const top = Math.round(10 + idx * step);
+        const w = idx % 2 === 0 ? 7 : 6.5;
+        const rot = ((idx * 11) % 20) - 10;
+        return `<div class="ny-genda" style="top:${top}%;width:${w}px;height:${w}px;--r:${rot}deg;z-index:${idx + 1};">${c === 'y' ? HEADER_GENDA_YELLOW : HEADER_GENDA_ORANGE}</div>`;
+      }).join('') + `<div class="ny-sutli-tail" style="--r:${tailRot}deg;"></div>`;
+    };
+
+    // Extra straight hanging ladis across the open sides on tablet/desktop
+    let extraLadisHtml = '';
+    if (isWide) {
+      extraLadisHtml = `
+        <div class="header-ny-ladi header-ny-ladi--mid" style="left:14%;">${buildHeaderSideLadi(['o','o','y','y','o'], 5)}</div>
+        <div class="header-ny-ladi header-ny-ladi--short" style="left:26%;">${buildHeaderSideLadi(['y','o','y','o'], -4)}</div>
+        <div class="header-ny-ladi header-ny-ladi--short" style="right:26%;">${buildHeaderSideLadi(['o','y','o','y'], 4)}</div>
+        <div class="header-ny-ladi header-ny-ladi--mid" style="right:14%;">${buildHeaderSideLadi(['y','y','o','o','y'], -5)}</div>
+      `;
+    }
+
+    decor.innerHTML = `
+      <div class="header-ny-toran">
+        <svg class="ny-toran-string" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${paths}</svg>
+        ${flowers}
+      </div>
+      <div class="header-ny-ladi header-ny-ladi--l1">${buildHeaderSideLadi(['o','o','y','y','o','y','o'], 5)}</div>
+      <div class="header-ny-ladi header-ny-ladi--l2">${buildHeaderSideLadi(['y','y','o','o','y'], -5)}</div>
+      <div class="header-ny-ladi header-ny-ladi--r1">${buildHeaderSideLadi(['y','y','o','o','y','o','y'], -5)}</div>
+      <div class="header-ny-ladi header-ny-ladi--r2">${buildHeaderSideLadi(['o','o','y','y','o'], 5)}</div>
+      ${extraLadisHtml}
+      <span class="header-ny-tag">${yearText}</span>
+    `;
+  }
+
+  let headerResizeRaf = 0;
+  window.addEventListener('resize', () => {
+    if (lastHeaderFestival !== 'newYear' || headerResizeRaf) return;
+    headerResizeRaf = requestAnimationFrame(() => {
+      headerResizeRaf = 0;
+      updateHeaderDecoration(lastHeaderFestival);
+    });
+  });
 
   // Initial call and set interval
   updateBusinessStatus();

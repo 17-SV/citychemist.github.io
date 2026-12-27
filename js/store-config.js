@@ -40,6 +40,11 @@
     karwachauth: {
       date: '2026-10-29', // YYYY-MM-DD
       hours: { open: 9, close: 20 }
+    },
+    newYear: {
+      date: '01-01', // Business hours card decoration (Jan 1 only)
+      headerDates: ['01-01', '01-02', '01-03', '01-04', '01-05', '01-06', '01-07'], // Header decoration (Jan 1–7)
+      hours: { open: 9, close: 22 }
     }
   };
 
